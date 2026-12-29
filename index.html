@@ -67,6 +67,37 @@ footer{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 #phim{position:fixed;right:14px;bottom:14px;z-index:41;display:flex;gap:8px}
 #phim button{min-height:44px;padding:8px 14px;font-size:15px;box-shadow:0 4px 14px rgb(30 5 5/.35)}#phim .nh{background:var(--diep);font-weight:500;display:none}#phim:hover .nh,#phim:focus-within .nh,#phim.mo .nh{display:block}
 @media(max-width:639px){#phim{right:10px;bottom:10px}#phim .nh{padding:8px 10px;font-size:14px}}
+/* ===== Chế độ chụp toàn màn hình trên điện thoại ===== */
+#quay{position:fixed;inset:0;z-index:60;background:#5e080c;color:var(--diep);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 0 calc(14px + env(safe-area-inset-bottom,0px));height:100dvh;touch-action:manipulation}
+#quay[hidden],#quay [hidden]{display:none!important}
+#quay .tren{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:0 12px}
+#quay .tren button,#quay .duoi button{border-color:var(--diep);background:transparent;color:var(--diep);min-height:44px;padding:8px 14px;font-size:15px}
+#quay .tren button[aria-pressed=true]{background:var(--diep);color:var(--muc)}
+#sanq{flex:1;min-height:0;width:calc(100% - 16px);position:relative}
+#sanq #anh{position:absolute;inset:0;width:auto;height:auto;max-width:100%;max-height:100%;margin:auto;box-shadow:none;border-width:2px}
+#baoq{font-size:15px;font-weight:700;text-align:center;padding:0 14px;min-height:1.5em;line-height:1.5}
+#dai{display:flex;gap:8px;overflow-x:auto;width:100%;padding:3px 12px;scroll-snap-type:x proximity;scrollbar-width:none;flex:none}
+#dai button{flex:0 0 56px;padding:0;min-height:0;border:3px solid transparent;border-radius:6px;background:none;overflow:clip;scroll-snap-align:center}
+#dai button[aria-pressed=true]{border-color:var(--hoe)}
+#dai canvas{display:block;width:100%;height:auto}
+#quay .duoi{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;width:100%;padding:0 16px}
+#quay .duoi>:first-child{justify-self:start}#quay .duoi>:last-child{justify-self:end}
+#quay #cham{width:76px;height:76px;min-height:0;padding:0;border-radius:50%;border:5px solid #fff;background:var(--son);box-shadow:inset 0 0 0 5px #5e080c}
+#cham:active{transform:scale(.93)}#cham:disabled{opacity:.55}
+#quay .xongq{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 10px}
+#quay .xongq button{min-height:46px;padding:9px 16px;font-size:16px}
+#quay .xongq .phu{background:transparent;color:var(--diep);border-color:var(--diep)}
+#hieuq{display:flex;gap:7px;overflow-x:auto;width:100%;padding:0 12px;scrollbar-width:none;flex:none}
+#hieuq button{flex:none;min-height:40px;padding:6px 12px;font-size:14px;background:transparent;color:var(--diep);border-color:var(--diep);font-weight:500}
+#hieuq button[aria-pressed=true]{background:var(--diep);color:var(--muc)}
+.daiphim{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding:3px}
+.daiphim button{position:relative;flex:0 0 58px;height:58px;min-height:0;padding:0;border:3px solid var(--diep);border-radius:6px;overflow:clip;background:var(--cham)}
+.daiphim button[aria-pressed=true]{border-color:var(--hoe);box-shadow:0 0 0 2px var(--hoe)}
+.daiphim canvas{display:block;width:100%;height:100%;object-fit:cover}.daiphim i{position:absolute;left:3px;bottom:3px;font:700 11px/1 "Be Vietnam Pro",sans-serif;background:#c21a1f;color:#fff;border-radius:3px;padding:3px 4px}
+#cuonq{width:100%;padding:3px 12px;flex:none}#cuonq button{flex-basis:50px;height:50px}#cuonw{margin-top:14px}
+#quay #cuoi{width:56px;height:56px;min-height:0;padding:0;overflow:clip;border:3px solid #fff;border-radius:8px}#cuoi canvas{display:block;width:100%;height:100%;object-fit:cover}
+html.khoa{overflow:hidden}
+@media(orientation:landscape) and (max-height:520px){#quay{display:grid;grid-template-columns:auto minmax(0,1fr);grid-auto-rows:min-content;align-content:center;column-gap:14px}#sanq{grid-row:1/9;height:calc(100dvh - 24px);width:calc((100dvh - 24px)*.8 + 16px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -324,7 +355,7 @@ legend{font-weight:700;font-size:15px;padding:0 0 8px}
 #anh{display:block;width:calc(100% - 10px);max-width:480px;height:auto;border:3px solid var(--muc);border-radius:4px;box-shadow:10px 10px 0 var(--muc)}
 #anh.keo{touch-action:none;cursor:grab}
 .dinh{position:sticky;top:20px}
-#vid,#clip{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+#vid,#clip{position:fixed;left:0;top:0;z-index:-1;width:2px;height:2px;opacity:0;pointer-events:none}
 #chup-hinh h3{font-size:22px;margin:32px 0 12px}
 .nhom,#khung{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:14px 12px}
 
@@ -358,9 +389,10 @@ legend{font-weight:700;font-size:15px;padding:0 0 8px}
   <div class="ch">
     <div class="dinh"><canvas id="anh" width="1080" height="1350" role="img" aria-label="Ảnh trong khung Tết"></canvas></div>
     <div>
-      <div class="nut"><button id="may" type="button">Mở máy ảnh</button><button id="tat" type="button" class="phu" hidden>Tắt máy ảnh</button><label class="tep" for="tep">Chọn ảnh có sẵn<input id="tep" type="file" accept="image/*"></label><button id="tai2" type="button" hidden>Tải ảnh</button><button id="tailive" type="button" hidden>Tải live</button></div>
+      <div class="nut"><button id="may" type="button">Mở máy ảnh</button><button id="tat" type="button" class="phu" hidden>Tắt máy ảnh</button><label class="tep" for="tep">Lấy ảnh từ thư viện<input id="tep" type="file" accept="image/jpeg,image/png,image/webp"></label><button id="tai2" type="button" hidden>Tải ảnh</button><button id="tailive" type="button" hidden>Tải live</button></div>
       <fieldset id="kc" style="margin-top:16px"><legend>Kiểu chụp</legend><div class="chon"><label><input type="radio" name="kc" id="kc0" value="live" checked><span>Ảnh live</span></label><label><input type="radio" name="kc" id="kc1" value="anh"><span>Ảnh thường</span></label></div><p class="nho">Live ghi lại 3 giây trước và 1 giây sau lúc bấm máy, không thu tiếng.</p></fieldset>
       <p id="bao2" role="status"></p>
+      <div id="cuonw" hidden><p style="font-weight:700;font-size:15px;margin-bottom:8px">Đã chụp, bấm vào tấm muốn lưu</p><div class="daiphim" id="cuon" role="group" aria-label="Ảnh đã chụp"></div></div>
       <div id="plive" class="o" hidden>
         <fieldset id="xem"><legend>Xem</legend><div class="chon"><label><input type="radio" name="xl" id="xl0" value="live"><span>Live</span></label><label><input type="radio" name="xl" id="xl1" value="tinh" checked><span>Ảnh tĩnh</span></label></div></fieldset>
         <fieldset id="hieu"><legend>Hiệu ứng trên live</legend><div class="chon"><label><input type="radio" name="hu" id="hu0" value="mai" checked><span>Hoa mai rơi</span></label><label><input type="radio" name="hu" id="hu1" value="dao"><span>Hoa đào rơi</span></label><label><input type="radio" name="hu" id="hu2" value="xac"><span>Xác pháo</span></label><label><input type="radio" name="hu" id="hu3" value="phaohoa"><span>Pháo hoa</span></label><label><input type="radio" name="hu" id="hu4" value="khong"><span>Không</span></label></div></fieldset>
@@ -462,6 +494,16 @@ footer p+p{margin-top:14px}
 <footer class="nen"><div class="hoa" aria-hidden="true"><img src="hinh/banh.webp" alt="" style="left:4%;bottom:6%;width:clamp(80px,14vw,190px)"><img src="hinh/dua.webp" alt="" style="right:4%;bottom:6%;width:clamp(70px,12vw,160px)"></div><p style="position:relative">Vạn sự như ý, an khang thịnh vượng</p><p>Hẹn gặp lại lúc giao thừa.</p></footer>
 <noscript><p style="padding:24px;text-align:center;color:#fff4dc">Trang này cần bật JavaScript để chạy.</p></noscript>
 
+<div id="quay" role="dialog" aria-modal="true" aria-label="Chụp hình trong khung Tết" hidden>
+  <div class="tren"><button id="dongq" type="button">Đóng</button><button id="kieuq" type="button" aria-pressed="true">Ảnh live</button><button id="doicam" type="button">Đổi camera</button></div>
+  <div id="sanq"></div>
+  <p id="baoq" role="status"></p>
+  <div id="hieuq" role="group" aria-label="Hiệu ứng"></div>
+  <div id="dai" role="group" aria-label="Chọn khung"></div>
+  <div class="daiphim" id="cuonq" role="group" aria-label="Ảnh đã chụp"></div>
+  <div class="duoi" id="duoiq"><button id="cuoi" type="button" aria-label="Xem ảnh vừa chụp" hidden></button><span id="trong"></span><button id="cham" type="button" aria-label="Chụp"></button><span></span></div>
+  <div class="xongq" id="xongq"><button id="lailai" type="button" class="phu">Chụp tấm nữa</button><button id="luulive" type="button">Lưu live</button><button id="luuanh" type="button">Lưu ảnh</button></div>
+</div>
 <div id="phim"><button id="tieng" type="button" class="nh">Tắt tiếng</button><button id="tuno" type="button" class="nh">Ngừng tự nổ</button><button id="dot" type="button">Đốt pháo</button></div>
 <canvas id="phao" aria-hidden="true"></canvas>
 <script>
@@ -994,8 +1036,8 @@ function veKhung(c,k,day=true,chon=false,phan=0,tinh=false){
   if(phan!==3){c.save();dangHinh(c,v);c.clip();c.fillStyle='#1b3a6b';c.fillRect(X,Y,W,H);
   if(src&&sw){const s=Math.max(W/sw,H/sh)*(f.z||1)*(luong?1:+$('zoom').value),w=sw*s,h=sh*s,mx=(w-W)/2,my=(h-H)/2;
     const px=luong?0:Math.max(-mx,Math.min(mx,ox)),py=luong?0:Math.max(-my,Math.min(my,oy));
-    c.translate(X+W/2+px,Y+H/2+py);if(luong||quay_)c.scale(-1,1);c.drawImage(src,-w/2,-h/2,w,h);
-  }else{const a=X+W/2,b=Y+H*.5,q=Math.min(W,H)/900;c.fillStyle='#3a639f';c.beginPath();c.arc(a,b-100*q,125*q,0,7);c.fill();c.beginPath();c.ellipse(a,b+270*q,240*q,210*q,0,Math.PI,0);c.fill();c.fillStyle='#fff4dc';c.textAlign='center';c.font=`700 ${38*q}px "Be Vietnam Pro",sans-serif`;c.fillText('Hình của bạn ở đây',a,b+335*q)}
+    c.translate(X+W/2+px,Y+H/2+py);if(luong?matTruoc:quay_&&clipGuong)c.scale(-1,1);c.drawImage(src,-w/2,-h/2,w,h);
+  }else{const a=X+W/2,b=Y+H*.5,q=Math.min(W,H)/900;c.fillStyle='#3a639f';c.beginPath();c.arc(a,b-100*q,125*q,0,7);c.fill();c.beginPath();c.ellipse(a,b+270*q,240*q,210*q,0,Math.PI,0);c.fill();c.fillStyle='#fff4dc';c.textAlign='center';c.font=`700 ${38*q}px "Be Vietnam Pro",sans-serif`;c.fillText(day?'Chạm vào đây để chụp':'',a,b+335*q)}
   c.restore()}
   if(phan===2)return;
   if(k===99){if(rieng)c.drawImage(rieng,0,0,W0,H0)}else if(f.o?.cv)c.drawImage(f.o.cv,0,0);
@@ -1040,7 +1082,8 @@ function lap(t){
   const q=(performance.now()-chopT)/420;if(q<1){c.fillStyle=`rgba(255,255,255,${(1-q)*.92})`;c.fillRect(0,0,W0,H0)}
   if(luong&&ghi){c.fillStyle=Math.floor(t/500)%2?'#ff4d4d':'#c21a1f';c.beginPath();c.arc(980,96,20,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=5;c.stroke()}
 }
-function veAnh(){banLop=true;if(dangLap)return;if(canDong()){dangLap=true;requestAnimationFrame(lap)}else veKhung(cv.getContext('2d'),kh(),true,true,0,true)}
+let liveXong=null;
+function veAnh(){banLop=true;if(liveXong){liveXong=null;$('tailive').textContent='Tải live';capQ()}if(dangLap)return;if(canDong()){dangLap=true;requestAnimationFrame(lap)}else veKhung(cv.getContext('2d'),kh(),true,true,0,true)}
 new IntersectionObserver(e=>{thay=e[0].isIntersecting}).observe(cv);
 /* ghi clip gốc từ máy ảnh */
 const MR=window.MediaRecorder,KIEU=t=>MR&&t.find(x=>MR.isTypeSupported(x));let ghi=null;
@@ -1088,12 +1131,12 @@ function ve(){const cv2=$('thiep'),t=loi();veThiep(cv2.getContext('2d'),+documen
 $('mau').addEventListener('change',ve);$('giua').addEventListener('change',ve);
 /* ảnh nhỏ để chọn khung */
 $('khung').innerHTML=[...KH.map((f,i)=>[i,f.n]),[99,'Khung của bạn']].map(([i,n])=>`<label${i===99?' id="kr" hidden':''}><input type="radio" name="kh" id="kh${i}" value="${i}"${i?'':' checked'}><canvas width="216" height="270" data-k="${i}"></canvas><span>${n}</span></label>`).join('');
-let hen=0;function veNho(){clearTimeout(hen);hen=setTimeout(()=>{for(const t of document.querySelectorAll('#khung canvas')){if(t.dataset.k==='99'&&!rieng)continue;const c=t.getContext('2d');c.save();c.scale(.2,.2);veKhung(c,+t.dataset.k,false);c.restore()}},250)}
+let hen=0;function veNho(){clearTimeout(hen);hen=setTimeout(()=>{for(const t of document.querySelectorAll('#khung canvas')){if(t.dataset.k==='99'&&!rieng)continue;const c=t.getContext('2d');c.save();c.scale(.2,.2);veKhung(c,+t.dataset.k,false);c.restore()}veDai()},250)}
 let henT=0;function veLai(){veAnh();veNho();clearTimeout(henT);henT=setTimeout(ve,200)}
 $('hinhdan').innerHTML=Object.keys(ten).map(k=>`<button type="button" data-k="${k}" aria-label="Dán ${ten[k]}" title="${ten[k]}">${TD[k]?`<i>${TD[k]}</i>`:`<img src="${k==='de'?'de':'hinh/'+k}.webp" alt="" loading="lazy">`}</button>`).join('');
 
-const bao2=t=>{$('bao2').textContent=t};let taiVe=null;
-function nut(){$('may').textContent=luong?($('kc0').checked?'Chụp live':'Chụp'):goc?'Chụp tấm khác':'Mở máy ảnh';$('tat').hidden=!luong;const co=!!goc&&!luong;$('pz').hidden=!co;cv.classList.toggle('keo',co||dan.length>0);$('tai2').hidden=!(co&&taiVe);$('kc').hidden=co||!MR;$('plive').hidden=!co;$('tailive').hidden=!(co&&taiVe&&canDong());$('tat').textContent='Tắt máy ảnh';$('tu').hidden=!KH[kh()]?.tu;$('goimat').hidden=!KH[kh()]?.mat;
+const bao2=t=>{$('bao2').textContent=$('baoq').textContent=t;capQ()};let taiVe=null;
+function nut(){$('may').textContent=luong?($('kc0').checked?'Chụp live':'Chụp'):goc?'Chụp tấm khác':'Mở máy ảnh';$('tat').hidden=!luong;const co=!!goc&&!luong;$('pz').hidden=!co;cv.classList.toggle('keo',co||dan.length>0);$('tai2').hidden=!(co&&taiVe);$('kc').hidden=co||!MR;$('plive').hidden=!co;$('tailive').hidden=!(co&&taiVe&&canDong());$('tat').textContent='Tắt máy ảnh';capQ();$('tu').hidden=!KH[kh()]?.tu;$('goimat').hidden=!KH[kh()]?.mat;
   const o=dan[sel];$('ps').hidden=!o;if(o){$('tsel').textContent=ten[o.k];$('co').value=o.s;$('xoay').value=Math.round(Math.atan2(Math.sin(o.r),Math.cos(o.r))*180/Math.PI)}}
 function luu(){try{localStorage.setItem('tet2027',JSON.stringify({kh:kh(),dan,f:Object.fromEntries(OT.map(i=>[i,$(i).value])),r:['dang','hoa'].map(i=>document.querySelector(`#${i} input:checked`).id)}))}catch{}}
 const OT=['t1','t2','mnen','mvien','mchu','day','cohinh'];
@@ -1101,27 +1144,28 @@ try{const s=JSON.parse(localStorage.getItem('tet2027'));if(s){OT.forEach(i=>{if(
 
 function tatMay(){luong?.getTracks().forEach(t=>t.stop());luong=null;vid.srcObject=null;dem=0;nut();veLai()}
 async function moMay(){
-  bao2('');
-  try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}}});
-    luong=s;vid.srcObject=s;await vid.play();s.getVideoTracks()[0].onended=tatMay;nut();veAnh();bao2('Máy ảnh đang bật. Bấm Chụp, bạn có 3 giây để tạo dáng.')}
-  catch(e){luong?.getTracks().forEach(t=>t.stop());luong=null;nut();veAnh();bao2(e?.name==='NotFoundError'?'Không tìm thấy máy ảnh trên thiết bị này. Bạn chọn ảnh có sẵn nhé.':'Chưa mở được máy ảnh. Hãy cho phép trang dùng máy ảnh trong cài đặt trình duyệt rồi thử lại, hoặc chọn ảnh có sẵn. Nếu đang mở trong Zalo hay Facebook, hãy mở bằng Chrome hoặc Safari.')}
+  bao2('');luong?.getTracks().forEach(t=>t.stop());luong=null;if(nhoQ())vaoQ();
+  try{if(!navigator.mediaDevices?.getUserMedia)throw{name:'KhongHo'};bao2('Đang mở máy ảnh...');const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:matTruoc?'user':'environment',width:{ideal:1280},height:{ideal:960}}});
+    if(nhoQ()&&!moQ){s.getTracks().forEach(t=>t.stop());return}
+    luong=s;vid.srcObject=s;await vid.play();s.getVideoTracks()[0].onended=tatMay;nut();veAnh();bao2(moQ?'Chọn khung rồi bấm nút tròn để chụp':'Máy ảnh đang bật. Bấm Chụp, bạn có 3 giây để tạo dáng.')}
+  catch(e){luong?.getTracks().forEach(t=>t.stop());luong=null;if(moQ)raQ();nut();veAnh();bao2(e?.name==='NotFoundError'?'Không tìm thấy máy ảnh trên thiết bị này. Bạn chọn ảnh có sẵn nhé.':'Chưa mở được máy ảnh. Hãy cho phép trang dùng máy ảnh trong cài đặt trình duyệt rồi thử lại, hoặc chọn ảnh có sẵn. Nếu đang mở trong Zalo hay Facebook, hãy mở bằng Chrome hoặc Safari.')}
 }
 $('may').onclick=async()=>{
   if(!luong)return moMay();
   if(dem||ghi)return;moTieng();
   if($('kc0').checked){ghi=batGhi();if(!ghi)bao2('Trình duyệt này không quay live được, tôi chụp ảnh thường.')}
   const huy=()=>{ghi?.dung().catch(()=>{});ghi=null};
-  for(const n of[3,2,1]){dem=n;veAnh();go(.12,1000,.05);await cho(1000);if(!luong)return huy()}
-  dem=0;chopT=performance.now();tachCach();const c=document.createElement('canvas');c.width=vid.videoWidth;c.height=vid.videoHeight;const g=c.getContext('2d');g.translate(c.width,0);g.scale(-1,1);g.drawImage(vid,0,0);veAnh();
+  for(const n of[3,2,1]){dem=n;capQ();veAnh();go(.12,1000,.05);await cho(1000);if(!luong)return huy()}
+  dem=0;chopT=performance.now();tachCach();const c=document.createElement('canvas');c.width=vid.videoWidth;c.height=vid.videoHeight;const g=c.getContext('2d');if(matTruoc){g.translate(c.width,0);g.scale(-1,1)}g.drawImage(vid,0,0);clipGuong=matTruoc;veAnh();
   let k=null;if(ghi){bao2('Giữ dáng thêm một giây nữa...');await cho(1000);if(!luong)return huy();k=await ghi.dung();ghi=null}
-  datAnh(c);tatMay();if(k){$('xl0').checked=true;await datClip(k)}else $('xl1').checked=true;nut();veAnh();
-  bao2(coClip?'Xong ảnh live. Đổi khung, thêm hiệu ứng rồi bấm Tải live.':'Đã chụp. Đổi khung thoải mái, hình vẫn giữ nguyên.')};
+  datAnh(c);tatMay();if(k&&k.b.size>2000){$('xl0').checked=true;await datClip(k)}else{k=null;$('xl1').checked=true}themTam({goc:c,k,guong:clipGuong});nut();veAnh();
+  bao2(moQ?'Xong! Đổi khung hoặc hiệu ứng thoải mái rồi lưu':coClip?'Xong ảnh live. Đổi khung, thêm hiệu ứng rồi bấm Tải live.':'Đã chụp. Đổi khung thoải mái, hình vẫn giữ nguyên.')};
 $('tat').onclick=()=>{tatMay();bao2('')};
 function datAnh(c){boClip();goc=c;ox=oy=0;$('zoom').value=1}
 const docAnh=(f,mx,xong)=>{if(!f)return;const u=URL.createObjectURL(f),i=new Image();
   i.onload=()=>{const s=Math.min(1,mx/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=i.naturalWidth*s;c.height=i.naturalHeight*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);xong(c)};
   i.onerror=()=>{URL.revokeObjectURL(u);bao2('Không đọc được ảnh này. Hãy chọn ảnh JPG hoặc PNG.')};i.src=u};
-$('tep').onchange=e=>{docAnh(e.target.files[0],2400,c=>{datAnh(c);$('xl1').checked=true;tatMay();bao2('')});e.target.value=''};
+$('tep').onchange=e=>{docAnh(e.target.files[0],2400,c=>{datAnh(c);$('xl1').checked=true;tatMay();themTam({goc:c,k:null,guong:false});nut();bao2('')});e.target.value=''};
 $('teprieng').onchange=e=>{docAnh(e.target.files[0],2000,c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0,t=0;for(let i=3;i<d.length;i+=400){t++;if(d[i]<128)n++}
   if(n/t<.05){bao2('Khung này không có vùng trong suốt nên sẽ che hết hình. Hãy dùng file PNG có khoảng trống ở giữa.');return}
   rieng=c;$('kr').hidden=false;$('kh99').checked=true;bao2('Đã thêm khung của bạn. Khung đẹp nhất ở tỉ lệ 4:5.');nut();veLai()});e.target.value=''};
@@ -1151,11 +1195,45 @@ addEventListener('pagehide',()=>luong?.getTracks().forEach(t=>t.stop()));
 document.fonts.addEventListener('loadingdone',veLai);
 DEI.addEventListener('load',veLai);
 Promise.all(['52px "Dela Gothic One"','700 38px "Be Vietnam Pro"'].map(f=>document.fonts.load(f,'Xuân nhật vinh phú quý lai Tỵ Sửu Lộc Thọ 丁未子丑寅卯辰巳午申酉戌亥'))).then(veLai,()=>{});
+/* ===== Chụp toàn màn hình trên điện thoại: thấy mình trong khung rồi bấm chụp luôn ===== */
+const nhoQ=()=>matchMedia('(max-width:900px),(pointer:coarse)').matches;let moQ=false,matTruoc=true,clipGuong=true;
+const choCu=cv.parentNode;
+$('dai').innerHTML=KH.map((f,i)=>`<button type="button" data-k="${i}" aria-label="Khung ${f.n}"><canvas width="112" height="140"></canvas></button>`).join('');
+$('hieuq').innerHTML=[...document.querySelectorAll('#hieu label')].map(l=>`<button type="button" data-h="${l.querySelector('input').id}">${l.textContent}</button>`).join('');
+function veDai(){for(const b of $('dai').children){const s=document.querySelector(`#khung canvas[data-k="${b.dataset.k}"]`);if(s)b.firstChild.getContext('2d').drawImage(s,0,0,112,140)}}
+function capQ(){
+  if(!moQ)return;const chup=!!luong,co=!!goc&&!luong;
+  $('duoiq').hidden=co;$('cuonq').hidden=!co||cuon.length<2;$('cuoi').hidden=!cuon.length;$('trong').hidden=!!cuon.length;$('xongq').hidden=!co;$('kieuq').hidden=$('doicam').hidden=!chup;$('hieuq').hidden=!(co&&MR);
+  $('kieuq').textContent=$('kc0').checked?'Ảnh live: bật':'Ảnh live: tắt';$('kieuq').setAttribute('aria-pressed',$('kc0').checked);
+  $('cham').disabled=!chup||!!dem||!!ghi;$('luulive').hidden=$('tailive').hidden;$('luuanh').hidden=$('tai2').hidden;$('luulive').disabled=dangGhep;$('luulive').textContent=liveXong?'Lưu live vào máy':'Lưu live';
+  const k=kh();for(const b of $('dai').children)b.setAttribute('aria-pressed',+b.dataset.k===k);
+  for(const b of $('hieuq').children)b.setAttribute('aria-pressed',$(b.dataset.h).checked)}
+function vaoQ(){if(moQ)return;moQ=true;$('quay').hidden=false;$('sanq').append(cv);document.documentElement.classList.add('khoa');history.pushState({quay:1},'');veDai();capQ();$('dai').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'})}
+function raQ(tuLui){if(!moQ)return;moQ=false;if(luong)tatMay();$('quay').hidden=true;choCu.append(cv);document.documentElement.classList.remove('khoa');if(!tuLui)history.back();nut();veAnh();cv.scrollIntoView({block:'center'})}
+addEventListener('popstate',()=>raQ(true));
+$('dongq').onclick=()=>raQ();$('cham').onclick=()=>$('may').onclick();$('lailai').onclick=()=>moMay();
+$('luulive').onclick=()=>$('tailive').onclick();$('luuanh').onclick=()=>$('tai2').onclick();
+$('kieuq').onclick=()=>{$($('kc0').checked?'kc1':'kc0').checked=true;nut()};
+$('doicam').onclick=()=>{if(dem||ghi)return;matTruoc=!matTruoc;moMay()};
+$('dai').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('kh'+b.dataset.k).checked=true;$('khung').dispatchEvent(new Event('change'));b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})};
+$('hieuq').onclick=e=>{const b=e.target.closest('button');if(!b)return;$(b.dataset.h).checked=true;if(b.dataset.h!=='hu4'||coClip)$('xl0').checked=true;$('hieu').dispatchEvent(new Event('change'))};
+/* cuộn ảnh đã chụp: chụp lại không mất tấm trước, giữ 8 tấm gần nhất */
+let cuon=[],dangXem=null;
+const anhBe=o=>{const c=document.createElement('canvas');c.width=c.height=120;const s=Math.min(o.goc.width,o.goc.height);c.getContext('2d').drawImage(o.goc,(o.goc.width-s)/2,(o.goc.height-s)/2,s,s,0,0,120,120);return c};
+function veCuon(){for(const id of['cuon','cuonq'])$(id).replaceChildren(...cuon.map((o,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`Tấm ${i+1}${o.k?', có live':''}`);b.setAttribute('aria-pressed',o===dangXem);b.append(anhBe(o));if(o.k){const l=document.createElement('i');l.textContent='Live';b.append(l)}b.onclick=()=>xemTam(o);return b}));
+  if(cuon.length)$('cuoi').replaceChildren(anhBe(cuon[cuon.length-1]));$('cuonw').hidden=!cuon.length}
+function themTam(o){cuon.push(o);if(cuon.length>8)cuon.shift();dangXem=o;veCuon()}
+async function xemTam(o){if(dem||ghi||dangGhep)return;dangXem=o;clipGuong=o.guong;datAnh(o.goc);if(luong)tatMay();if(o.k){$('xl0').checked=true;await datClip(o.k)}else $('xl1').checked=true;nut();veLai();veCuon();bao2(`Đang xem tấm ${cuon.indexOf(o)+1} trên ${cuon.length}`)}
+$('cuoi').onclick=()=>xemTam(cuon[cuon.length-1]);
+/* chạm vào khung trống là mở máy ảnh */
+cv.addEventListener('click',()=>{if(!goc&&!luong&&!dan.length)moMay()});
 (async()=>{const dl=luuFile;taiVe=dl;nut();
-  $('tailive').onclick=async()=>{if(dangGhep)return;dangGhep=true;$('tailive').disabled=true;let b=null;
-    try{b=await xuatLive()}catch{bao2('Trình duyệt này không xuất được video. Bạn dùng Chrome, Edge hoặc Safari mới nhé, hoặc bấm Tải ảnh.')}
-    if(b)try{await dl.save({filename:'live-tet-dinh-mui-2027.'+(b.type.includes('mp4')?'mp4':'webm'),data:b});bao2('Đã tải live.')}catch{bao2('Live chưa được tải về. Bấm Tải live để thử lại.')}
-    dangGhep=false;$('tailive').disabled=false};
+  $('tailive').onclick=async()=>{if(dangGhep)return;let b=liveXong;
+    if(!b){dangGhep=true;$('tailive').disabled=true;capQ();
+      try{b=await xuatLive()}catch{bao2('Trình duyệt này không xuất được video. Bạn dùng Chrome, Edge hoặc Safari mới nhé, hoặc lưu ảnh tĩnh.')}
+      dangGhep=false;$('tailive').disabled=false;capQ();if(!b)return;
+      if(matchMedia('(pointer:coarse)').matches){liveXong=b;$('tailive').textContent='Lưu live vào máy';bao2('Ghép xong rồi. Bấm Lưu live vào máy.');return}}
+    try{await dl.save({filename:'live-tet-dinh-mui-2027.'+(b.type.includes('mp4')?'mp4':'webm'),data:b});bao2('Đã lưu live.')}catch{bao2('Live chưa được lưu. Bấm lại để thử lần nữa.')}};
   $('tai2').onclick=()=>{const c=document.createElement('canvas');c.width=W0;c.height=H0;veKhung(c.getContext('2d'),kh(),true,false,0,true);c.toBlob(async b=>{try{await dl.save({filename:'anh-tet-dinh-mui-2027.png',data:b});bao2('Đã tải ảnh.')}catch{bao2('Ảnh chưa được tải về. Bấm Tải ảnh để thử lại.')}},'image/png')}})().catch(()=>{});
 nut();veLai();
 }
